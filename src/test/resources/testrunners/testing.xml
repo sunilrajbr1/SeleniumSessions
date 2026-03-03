@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!-- Test Runner entry point that tells TestNG what tests to execute
+	1. Defines which tests run
+	2. Controls groups, parallel execution, parameters
+	3. Specifies test classes, packages, listeners
+
+Why people create:
+	1. To run TestNG programmatically
+	2. To integrate with custom logic
+	3. To avoid XML in some setups -->
+
+<!-- In TestNG, a parameter is a way to pass data into your test methods so you can reuse the same test code
+    with different inputs without hardcoding values. We can also pass multiple parameters -->
+
+<!-- verbose="1" => testNg give less logs, like just testing status pass, fail, skip
+    verbose="3" => little detailed logs, like testing status and each test case some information
+    maximum verbose can give upto 10 -->
+
+
+
+<suite name="TestNG Regression Suite" verbose="5" thread-count="3" parallel="tests">
+
+
+    <test name="Google Test">
+        <parameter name="url" value="https://www.google.com"></parameter>
+        <parameter name="browser" value="chrome"></parameter>
+
+        <classes>
+            <class name="UITests.U_04_GoogleTest" />
+        </classes>
+    </test>
+
+
+    <test name="OpenCart Test">
+        <parameter name="url" value="https://naveenautomationlabs.com/opencart/index.php?route=account/login"></parameter>
+        <parameter name="browser" value="firefox"></parameter>
+
+        <classes>
+            <class name="UITests.U_03_LoginTest" />
+        </classes>
+    </test>
+
+
+    <test name="OrangeHRM Test">
+        <parameter name="url" value="https://www.orangehrm.com/30-day-free-trial"></parameter>
+        <parameter name="browser" value="edge"></parameter>
+
+        <classes>
+            <class name="UITests.U_05_OrangeHRMTest" />
+        </classes>
+    </test>
+
+</suite>

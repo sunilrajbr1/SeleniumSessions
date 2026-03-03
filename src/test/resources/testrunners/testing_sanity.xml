@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!-- Test Runner entry point that tells TestNG what tests to execute
+	1. Defines which tests run
+	2. Controls groups, parallel execution, parameters
+	3. Specifies test classes, packages, listeners
+
+Why people create:
+	1. To run TestNG programmatically
+	2. To integrate with custom logic
+	3. To avoid XML in some setups -->
+
+<!-- In TestNG, a parameter is a way to pass data into your test methods so you can reuse the same test code
+    with different inputs without hardcoding values. We can also pass multiple parameters -->
+
+<!-- verbose="1" => testNg give less logs, like just testing status pass, fail, skip
+    verbose="3" => little detailed logs, like testing status and each test case some information
+    maximum verbose can give upto 10 -->
+
+<!-- Parallel Execution: We should not user more thread count like 100, ideal is 5 if you have 100 test cases in parallel execution
+    Because, there is no guarantee after completing test case 1 by thread 1 then thread 2 will not wait to attack the test case 2
+    All, will attack simultaneously. -->
+
+<!-- Parallel Execution: And, test case 2 is depending on test case 1 then with parallel execution, thread 2 does not know
+    if test case 2 is dependent on test case1 or one method is depending on other method, then test case will be failed-->
+
+<!-- Ideal thread count is 3 to 5 if 100 test cases are there -->
+
+
+
+<suite name="TestNG Regression Suite" verbose="5" thread-count="3" parallel="tests">
+
+
+    <test name="Google Test">
+        <parameter name="url" value="https://www.google.com"></parameter>
+        <parameter name="browser" value="chrome"></parameter>
+
+        <classes>
+            <class name="UITests.U_04_GoogleTest" />
+        </classes>
+    </test>
+
+</suite>
