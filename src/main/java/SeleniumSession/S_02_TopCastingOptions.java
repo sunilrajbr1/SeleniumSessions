@@ -11,6 +11,9 @@ public class S_02_TopCastingOptions {
     public static void main(String[] args){
         //1. valid but only for local -- only for chrome browser
         //ChromeDriver driver = new ChromeDriver();
+            //pros: you can use all the methods implemented in RemoteWebDriver Ex: get() getTitle(), quit(), close() etc.,
+                    // with only chrome driver. Which mean you can test with only chrome browser.
+            //Cons: Cannot use multi browsers like Edge Browser, Firefox, safari etc., So. It is not recommended.
 
         //2. recommended and valid -- Local
         //So, that we can use all WebDriver methods(getTitle(), getUrl(), click(), sendKeys() etc.,) in chromebrowser
